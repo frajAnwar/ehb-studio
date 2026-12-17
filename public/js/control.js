@@ -271,28 +271,92 @@
     ]);
   }
 
+  let previewAudio = null;
+  function playControlSfx(url, vol) {
+    try {
+      if (previewAudio) {
+        previewAudio.pause();
+        previewAudio.currentTime = 0;
+      }
+      const audio = new Audio(url);
+      audio.volume = Math.max(0, Math.min(1, Number.isFinite(Number(vol)) ? Number(vol) : 0.30));
+      previewAudio = audio;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  }
+
   function buildAlertCard(prefix) {
     const a = state.alert || {};
-    const nameIn = el('input', { type: 'text', id: `${prefix}-al-name`, value: 'KICK_VIEWER' });
-    const msgIn = el('input', { type: 'text', id: `${prefix}-al-msg`, value: 'WELCOME TO EHBKR STREAM!' });
-    const fireBtn = (type, title) => el('button', {
-      className: 'btn sm primary',
-      text: `${type} Alert`,
-      onClick: () => postJson('/api/alert', { type, title, name: nameIn.value, message: msgIn.value, character: a.character || '/assets/char-boss.png' }, `${type} Alert fired!`)
+    const vol = Number.isFinite(Number(a.volume)) ? Math.max(0, Math.min(1, Number(a.volume))) : 0.30;
+    const nameIn = el('input', { type: 'text', id: `${prefix}-al-name`, placeholder: 'Optional custom viewer name' });
+    const msgIn = el('input', { type: 'text', id: `${prefix}-al-msg`, placeholder: 'Optional custom message' });
+
+    const fireSamples = {
+      FOLLOW: { title: 'NEW FOLLOWER', name: 'KICK_FAN', msg: 'WELCOME TO EHBKR STREAM!', style: 'border-color:#53FC18;color:#53FC18;' },
+      SUB:    { title: 'VIP SUBSCRIBER', name: 'ROYAL_VIP', msg: '3 MONTH SUB ON KICK!', style: 'border-color:#A84BFF;color:#D8B4FE;' },
+      GIFT:   { title: 'GIFTED SUBS', name: 'BIG_GIFTER', msg: 'GIFTED 5 SUBS TO CHAT!', style: 'border-color:#FFFFFF;color:#FFFFFF;' },
+      RAID:   { title: 'INCOMING KICK RAID', name: 'SQUAD_LEADER', msg: 'RAIDING WITH 42 VIEWERS!', style: 'border-color:#53FC18;background:rgba(139,31,255,0.22);color:#FFFFFF;' }
+    };
+
+    const fireBtn = (type) => {
+      const sp = fireSamples[type];
+      return el('button', {
+        className: 'btn sm',
+        style: sp.style,
+        text: `${type} Alert`,
+        onClick: () => postJson('/api/alert', {
+          type,
+          title: sp.title,
+          name: nameIn.value.trim() || sp.name,
+          message: msgIn.value.trim() || sp.msg
+        }, `${type} Alert fired!`)
+      });
+    };
+
+    const volLbl = el('span', { style: 'font-family:var(--font-cond);font-weight:700;color:var(--kick-green)', text: `${Math.round(vol * 100)}%` });
+    const volSlider = el('input', { type: 'range', id: `${prefix}-al-vol`, min: '0', max: '100', value: String(Math.round(vol * 100)), style: 'width:100%;accent-color:#8B1FFF;' });
+    volSlider.addEventListener('input', () => {
+      const v = Number(volSlider.value) / 100;
+      setText(volLbl, `${Math.round(v * 100)}%`);
+      autoPatch(`${prefix}-al-vol`, () => ({ alert: { volume: v } }), 120);
     });
+
+    const sfxBtn = (label, url) => el('button', {
+      className: 'btn sm',
+      text: label,
+      onClick: () => playControlSfx(url, Number(volSlider.value) / 100)
+    });
+
     return el('div', { className: 'panel-card' }, [
-      el('div', { className: 'card-head' }, [el('h3', { text: '1-Click Kick Alert Launcher' })]),
+      el('div', { className: 'card-head' }, [el('h3', { text: '1-Click Kick Alert Launcher & SFX' })]),
       el('div', { className: 'field-row' }, [
-        el('div', { className: 'field' }, [el('label', { for: nameIn.id, text: 'Viewer Name' }), nameIn]),
-        el('div', { className: 'field' }, [el('label', { for: msgIn.id, text: 'Alert Message' }), msgIn])
+        el('div', { className: 'field' }, [el('label', { for: nameIn.id, text: 'Viewer Name (optional)' }), nameIn]),
+        el('div', { className: 'field' }, [el('label', { for: msgIn.id, text: 'Alert Message (optional)' }), msgIn])
       ]),
-      el('div', { className: 'btn-row', style: 'margin-bottom:10px' }, [
-        fireBtn('FOLLOW', 'NEW FOLLOWER'),
-        fireBtn('SUB', 'NEW SUBSCRIBER'),
-        fireBtn('GIFT', 'GIFTED SUBS'),
-        fireBtn('RAID', 'INCOMING RAID')
+      el('div', { className: 'btn-row', style: 'margin-bottom:12px' }, [
+        fireBtn('FOLLOW'),
+        fireBtn('SUB'),
+        fireBtn('GIFT'),
+        fireBtn('RAID')
       ]),
-      el('div', { className: 'field' }, [el('label', { text: 'Alert Character Cutout' }), makeCharPicker(a.character || '/assets/char-boss.png', (url) => patchState({ alert: { character: url } }))])
+      makeToggle(`${prefix}-al-sfx`, 'Alert Sound Effects ON/OFF', a.soundEnabled !== false, (v) => patchState({ alert: { soundEnabled: v } })),
+      el('div', { className: 'field', style: 'margin-top:8px' }, [
+        el('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:4px' }, [
+          el('label', { for: volSlider.id, text: 'Alert Sound Volume', style: 'margin:0' }),
+          volLbl
+        ]),
+        volSlider
+      ]),
+      el('div', { className: 'field', style: 'margin-top:8px' }, [
+        el('label', { text: 'Audition Sound Effects (MP3)' }),
+        el('div', { className: 'btn-row' }, [
+          sfxBtn('Follow SFX', '/assets/sfx/alert-follow.mp3'),
+          sfxBtn('Sub SFX', '/assets/sfx/alert-sub.mp3'),
+          sfxBtn('Gift SFX', '/assets/sfx/alert-gift.mp3'),
+          sfxBtn('Raid SFX', '/assets/sfx/alert-raid.mp3')
+        ])
+      ])
     ]);
   }
 
@@ -332,7 +396,7 @@
     const mount = document.getElementById('sc-inline-controls');
     if (mount.contains(document.activeElement) && dirtyInputs.size) return;
 
-    const sig = JSON.stringify({ activeSceneId, assetsLen: assets.length, stateSlice: state[activeSceneId === 'ingame' ? 'ingame' : activeSceneId === 'just-chatting' ? 'chatting' : activeSceneId === 'brb' ? 'brb' : activeSceneId === 'ending' ? 'ending' : activeSceneId === 'alerts' ? 'goal' : 'starting'], goal: state.goal, lt: state.lowerThird, tk: state.ticker });
+    const sig = JSON.stringify({ activeSceneId, assetsLen: assets.length, stateSlice: state[activeSceneId === 'ingame' ? 'ingame' : activeSceneId === 'just-chatting' ? 'chatting' : activeSceneId === 'brb' ? 'brb' : activeSceneId === 'ending' ? 'ending' : activeSceneId === 'alerts' ? 'goal' : 'starting'], alertSfx: { soundEnabled: state.alert && state.alert.soundEnabled, volume: state.alert && state.alert.volume }, goal: state.goal, lt: state.lowerThird, tk: state.ticker });
     if (sig === lastInlineSig) return;
     lastInlineSig = sig;
     clearEl(mount);
@@ -515,8 +579,17 @@
   document.getElementById('top-pill-goal').addEventListener('click', () => {
     patchState({ goal: { visible: !(state && state.goal && state.goal.visible) } });
   });
+  const topAlertCycle = [
+    { type: 'FOLLOW', title: 'NEW FOLLOWER', name: 'KICK_FAN', message: 'THANK YOU FOR FOLLOWING EHBKR!' },
+    { type: 'SUB', title: 'VIP SUBSCRIBER', name: 'ROYAL_VIP', message: '3 MONTH SUB ON KICK!' },
+    { type: 'GIFT', title: 'GIFTED SUBS!', name: 'BIG_GIFTER', message: 'GIFTED 5 SUBS TO CHAT!' },
+    { type: 'RAID', title: 'INCOMING KICK RAID', name: 'SQUAD_LEADER', message: 'RAIDING WITH 42 VIEWERS!' }
+  ];
+  let topAlertIdx = 0;
   document.getElementById('top-test-alert').addEventListener('click', () => {
-    postJson('/api/alert', { type: 'FOLLOW', title: 'NEW FOLLOWER', name: 'KICK_FAN', message: 'THANK YOU FOR FOLLOWING EHBKR!', character: '/assets/char-boss.png' }, 'Test Alert Sent');
+    const cur = topAlertCycle[topAlertIdx % topAlertCycle.length];
+    topAlertIdx++;
+    postJson('/api/alert', cur, `${cur.type} Alert Sent`);
   });
 
   document.getElementById('sc-replay-intro').addEventListener('click', () => {

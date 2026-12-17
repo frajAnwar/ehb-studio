@@ -1,7 +1,7 @@
 {
   "name": "ehb-studio",
   "productName": "EHBKR Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "EHBKR Kick Broadcast Overlays, Real-Time Alerts & OBS Auto-Setup Studio",
   "main": "electron/main.js",
   "author": "EHBKR",

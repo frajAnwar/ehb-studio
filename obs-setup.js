@@ -143,8 +143,8 @@ function installObsCollection(options = {}) {
   const srcAlerts = newBrowserSource('EHB Overlay - Alerts & Goal', `${base}/alerts.html`);
 
   const scStarting = newObsScene('EHB - Starting Soon', [srcStarting]);
-  const scInGame = newObsScene('EHB - In-Game', [srcInGame, srcAlerts]);
-  const scChatting = newObsScene('EHB - Just Chatting', [srcChatting, srcAlerts]);
+  const scInGame = newObsScene('EHB - In-Game', [srcInGame]);
+  const scChatting = newObsScene('EHB - Just Chatting', [srcChatting]);
   const scBrb = newObsScene('EHB - Be Right Back', [srcBrb]);
   const scEnding = newObsScene('EHB - Stream Ending', [srcEnding]);
 

@@ -133,8 +133,37 @@ const DEFAULT_STATE = {
     title: 'NEW FOLLOWER',
     name: 'VIEWER_NAME',
     message: 'WELCOME TO THE STREAM!',
-    character: '/assets/char-boss.png',
-    durationMs: 5500
+    character: '/assets/char-chill.png',
+    sound: '/assets/sfx/alert-follow.mp3',
+    soundEnabled: true,
+    volume: 0.30,
+    durationMs: 6000,
+    presets: {
+      FOLLOW: {
+        title: 'NEW FOLLOWER',
+        character: '/assets/char-chill.png',
+        sound: '/assets/sfx/alert-follow.mp3',
+        durationMs: 5500
+      },
+      SUB: {
+        title: 'NEW SUBSCRIBER',
+        character: '/assets/char-boss.png',
+        sound: '/assets/sfx/alert-sub.mp3',
+        durationMs: 6500
+      },
+      GIFT: {
+        title: 'GIFTED SUBS',
+        character: '/assets/char-boss.png',
+        sound: '/assets/sfx/alert-gift.mp3',
+        durationMs: 7000
+      },
+      RAID: {
+        title: 'INCOMING RAID',
+        character: '/assets/char-gamer.png',
+        sound: '/assets/sfx/alert-raid.mp3',
+        durationMs: 7500
+      }
+    }
   },
   ticker: {
     visible: true,
@@ -162,6 +191,9 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.webm': 'video/webm',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
   '.woff2': 'font/woff2'
 };
 
@@ -364,15 +396,23 @@ function createBroadcastServer(options = {}) {
   let ssePingTimer = null;
   let kickPollTimer = null;
 
-  function fireAlert(type, title, name, message, character) {
+  function fireAlert(type, title, name, message, character, extra = {}) {
+    const normType = String(type || 'FOLLOW').toUpperCase();
+    const prevAlert = state.alert || {};
+    const preset = (prevAlert.presets && prevAlert.presets[normType]) || DEFAULT_STATE.alert.presets[normType] || DEFAULT_STATE.alert.presets.FOLLOW;
     state.alert = {
-      nonce: (Number(state.alert && state.alert.nonce) || 0) + 1,
-      type: String(type || 'FOLLOW').toUpperCase(),
-      title: String(title || 'NEW ALERT'),
+      ...prevAlert,
+      nonce: (Number(prevAlert.nonce) || 0) + 1,
+      type: normType,
+      title: String(title || preset.title || 'NEW ALERT'),
       name: String(name || 'VIEWER'),
       message: String(message || 'WELCOME TO THE STREAM!'),
-      character: String(character || (state.alert && state.alert.character) || '/assets/char-boss.png'),
-      durationMs: Math.max(2500, Math.min(15000, Number(state.alert && state.alert.durationMs) || 5500))
+      character: String(character || preset.character || '/assets/char-boss.png'),
+      sound: String(extra.sound || preset.sound || '/assets/sfx/alert-follow.mp3'),
+      durationMs: Math.max(2500, Math.min(15000, Number(extra.durationMs || preset.durationMs || prevAlert.durationMs) || 6000)),
+      soundEnabled: prevAlert.soundEnabled !== false,
+      volume: Number.isFinite(Number(prevAlert.volume)) ? Math.max(0, Math.min(1, Number(prevAlert.volume))) : 0.30,
+      presets: prevAlert.presets || deepClone(DEFAULT_STATE.alert.presets)
     };
     saveState(state);
     broadcastState();
@@ -610,7 +650,11 @@ function createBroadcastServer(options = {}) {
     if (pathname === '/api/alert' && req.method === 'POST') {
       try {
         const body = await readJsonBody(req);
-        fireAlert(body.type, body.title, body.name, body.message, body.character);
+        fireAlert(body.type, body.title, body.name, body.message, body.character, {
+          icon: body.icon,
+          sound: body.sound,
+          durationMs: body.durationMs
+        });
         return sendJson(res, 200, state);
       } catch (err) {
         return sendJson(res, err.statusCode || 400, { error: err.message });

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Creates or re-installs the "EHBKR Kick Studio" OBS Scene Collection
   with all 1920x1080 Browser Sources and the EHBKR Purple Wipe Stinger Transition.
@@ -152,8 +152,8 @@ $srcEnding   = New-BrowserSource 'EHB Overlay - Stream Ending' 'http://localhost
 $srcAlerts   = New-BrowserSource 'EHB Overlay - Alerts & Goal' 'http://localhost:3850/overlays/alerts.html'
 
 $scStarting = New-ObsScene 'EHB - Starting Soon' @($srcStarting)
-$scInGame   = New-ObsScene 'EHB - In-Game' @($srcInGame, $srcAlerts)
-$scChatting = New-ObsScene 'EHB - Just Chatting' @($srcChatting, $srcAlerts)
+$scInGame   = New-ObsScene 'EHB - In-Game' @($srcInGame)
+$scChatting = New-ObsScene 'EHB - Just Chatting' @($srcChatting)
 $scBrb      = New-ObsScene 'EHB - Be Right Back' @($srcBrb)
 $scEnding   = New-ObsScene 'EHB - Stream Ending' @($srcEnding)
 
