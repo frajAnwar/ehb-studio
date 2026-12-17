@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EHB.KR Studio — Loading</title>
+  <style>
+    :root {
+      --bg: #0d0914;
+      --purple: #8b1fff;
+      --purple-deep: #5e0fc4;
+      --green: #53fc18;
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.64);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 520px;
+      height: 340px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+
+    .splash-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(139, 31, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 28px 22px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(139, 31, 255, 0.34), transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(83, 252, 24, 0.14), transparent 46%),
+        var(--bg);
+    }
+
+    .blade-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blade {
+      position: absolute;
+      top: -40%;
+      right: -60px;
+      width: 210px;
+      height: 190%;
+      background: linear-gradient(180deg, rgba(139, 31, 255, 0.24), rgba(94, 15, 196, 0.08));
+      transform: skewX(-18deg);
+      border-left: 3px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .blade-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+    }
+
+    .top-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: rgba(83, 252, 24, 0.12);
+      border: 1px solid rgba(83, 252, 24, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 9px;
+    }
+
+    .hero-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 8px 0;
+    }
+
+    .avatar-sticker {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      border: 3px solid var(--white);
+      box-shadow: 5px 5px 0 var(--purple);
+      object-fit: cover;
+      flex-shrink: 0;
+      transform: rotate(-3deg);
+    }
+
+    .title-block h1 {
+      font-size: 32px;
+      line-height: 0.96;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .title-block h1 span {
+      color: var(--purple);
+      text-shadow: 0 0 22px rgba(139, 31, 255, 0.5);
+    }
+
+    .title-block p {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .progress-zone {
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    #status-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    #status-detail {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+      text-align: right;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 22%;
+      background: linear-gradient(90deg, var(--purple), #c67dff, var(--green));
+      transition: width 240ms ease-out;
+    }
+
+    .bar-fill.indeterminate {
+      width: 40%;
+      position: absolute;
+      animation: slide-indet 1.25s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @keyframes slide-indet {
+      0% { left: -40%; }
+      100% { left: 105%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-shell">
+    <div class="blade-accent"></div>
+    <div class="blade-bg">
+      <div class="blade"></div>
+    </div>
+
+    <div class="top-row">
+      <div class="kick-badge"><span class="dot"></span> KICK.COM/EHBKR</div>
+      <div class="ver-pill" id="version-pill">v1.0.0</div>
+    </div>
+
+    <div class="hero-row">
+      <img class="avatar-sticker" src="../public/assets/avatar.jpg" alt="EHB.KR" />
+      <div class="title-block">
+        <h1>EHB<span>.KR</span><br />STUDIO</h1>
+        <p>OBS BROADCAST &amp; KICK SUITE</p>
+      </div>
+    </div>
+
+    <div class="progress-zone">
+      <div class="status-line">
+        <span id="status-label">INITIALIZING STUDIO...</span>
+        <span id="status-detail">github.com/frajAnwar/ehb-studio</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill indeterminate" id="bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const statusLabel = document.getElementById('status-label');
+    const statusDetail = document.getElementById('status-detail');
+    const barFill = document.getElementById('bar-fill');
+    const versionPill = document.getElementById('version-pill');
+
+    if (window.EHBSplash && typeof window.EHBSplash.onStatus === 'function') {
+      window.EHBSplash.onStatus((payload) => {
+        if (!payload) return;
+        if (payload.version) versionPill.textContent = 'v' + payload.version;
+        if (payload.status) statusLabel.textContent = payload.status;
+        if (payload.detail !== undefined) statusDetail.textContent = payload.detail;
+        if (typeof payload.progress === 'number') {
+          barFill.classList.remove('indeterminate');
+          barFill.style.width = Math.max(4, Math.min(100, payload.progress)) + '%';
+        } else {
+          barFill.classList.add('indeterminate');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — Alerts &amp; Goal Layer</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="goal-bar-wrap" id="goal-bar-wrap">
+      <div class="goal-strip">
+        <div class="goal-top">
+          <span class="goal-label">KICK FOLLOWER GOAL</span>
+          <span class="goal-nums">30 / 50</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="lt-wrap has-no-ticker" id="lower-third"></div>
+    <div class="alert-wrap" id="alert-wrap"></div>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { connect } = window.EHBBroadcast;
+      const { renderGoalBar, renderLowerThird, createAlertController } = window.EHBComponents;
+      const alertCtrl = createAlertController(document.getElementById('alert-wrap'));
+
+      connect((state) => {
+        renderGoalBar(document.getElementById('goal-bar-wrap'), state);
+        renderLowerThird(document.getElementById('lower-third'), state, { tickerVisible: false });
+        alertCtrl.update(state);
+      });
+    })();
+  </script>
+</body>
+</html>

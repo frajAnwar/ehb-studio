@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg: #0D0914;
+  --surface: #161022;
+  --panel: #1E1530;
+  --panel-alt: #281B40;
+  --purple: #8B1FFF;
+  --purple-bright: #A84BFF;
+  --purple-deep: #4B108C;
+  --kick-green: #53FC18;
+  --ink: #07050B;
+  --white: #FFFFFF;
+  --cream: #F4EFFC;
+  --muted: #B6A8D4;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-purple: rgba(168, 75, 255, 0.45);
+
+  --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --font-cond: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --shadow-comic: 6px 6px 0 var(--ink);
+  --shadow-comic-lg: 10px 10px 0 var(--ink);
+  --shadow-purple: 6px 6px 0 var(--purple);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}

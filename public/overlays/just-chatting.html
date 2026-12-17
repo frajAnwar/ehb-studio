@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — Just Chatting</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <style>
+    /* Cam aperture: x=54, y=126, w=1208, h=680 (16:9) */
+    .jc-cam-frame {
+      position: absolute;
+      left: 54px;
+      top: 126px;
+      width: 1208px;
+      height: 680px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: transparent;
+      z-index: 12;
+    }
+
+    .jc-brk {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: var(--purple-bright);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .jc-brk.tl { top: -3px; left: -3px; border-width: 6px 0 0 6px; }
+    .jc-brk.tr { top: -3px; right: -3px; border-width: 6px 6px 0 0; border-color: var(--white); }
+    .jc-brk.bl { bottom: -3px; left: -3px; border-width: 0 0 6px 6px; border-color: var(--white); }
+    .jc-brk.br { bottom: -3px; right: -3px; border-width: 0 6px 6px 0; }
+
+    .jc-cam-tag {
+      position: absolute;
+      top: -17px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--purple);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      padding: 4px 20px 4px 14px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .jc-topic-ribbon {
+      position: absolute;
+      left: 54px;
+      top: 830px;
+      width: 1208px;
+      height: 158px;
+      background: rgba(11, 8, 17, 0.94);
+      border-left: 8px solid var(--purple);
+      padding: 20px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 12;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+    }
+
+    .jc-topic-kicker {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: var(--kick-green);
+      text-transform: uppercase;
+    }
+
+    .jc-topic-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      line-height: 1.05;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Right Kick Chat Panel: x=1306, y=126, w=560, h=862 */
+    .jc-chat-frame {
+      position: absolute;
+      left: 1306px;
+      top: 126px;
+      width: 560px;
+      height: 862px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-top: 5px solid var(--purple-bright);
+      background: rgba(11, 8, 17, 0.88);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .jc-chat-frame.is-aperture {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .jc-chat-header {
+      height: 54px;
+      background: rgba(139, 31, 255, 0.24);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .jc-chat-head-l {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .jc-chat-head-l img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="motion-canvas" class="motion-canvas"></canvas>
+
+    <header class="ehb-topbar anim-wipe" style="padding:24px 54px 0">
+      <div class="brand-ribbon">
+        <img class="brand-avatar" src="/assets/avatar.jpg" alt="EHB.KR">
+        <div>
+          <div class="brand-name" id="jc-brand">EHB.KR</div>
+          <div class="brand-sub" id="jc-kick">KICK.COM/EHBKR</div>
+        </div>
+      </div>
+      <div class="live-ribbon">
+        <span class="kick-dot"></span>
+        <span>JUST CHATTING</span>
+      </div>
+    </header>
+
+    <div class="jc-cam-frame anim-pop">
+      <div class="jc-brk tl"></div>
+      <div class="jc-brk tr"></div>
+      <div class="jc-brk bl"></div>
+      <div class="jc-brk br"></div>
+      <div class="jc-cam-tag"><span class="kick-dot" style="width:7px;height:7px"></span><span>STUDIO CAM</span></div>
+    </div>
+
+    <div class="jc-topic-ribbon anim-slam-l d1">
+      <div style="min-width:0;flex:1">
+        <div class="jc-topic-kicker" id="jc-topic-kicker">CURRENT TOPIC</div>
+        <div class="jc-topic-title" id="jc-topic-title">JUST CHATTING // HANGING WITH CHAT</div>
+      </div>
+      <div class="social-ribbon" style="flex-shrink:0">
+        <span class="social-plat" id="jc-soc-plat">KICK</span>
+        <span class="social-handle" id="jc-soc-handle">kick.com/ehbkr</span>
+      </div>
+    </div>
+
+    <aside class="jc-chat-frame anim-slam-r d1" id="jc-chat-frame">
+      <div class="jc-chat-header" id="jc-chat-header">
+        <div class="jc-chat-head-l">
+          <img id="jc-chat-avatar" src="/assets/avatar.jpg" alt="">
+          <span id="jc-chat-title">KICK LIVE CHAT</span>
+        </div>
+        <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+      </div>
+      <div class="kick-chat-stream" id="jc-chat-list"></div>
+    </aside>
+
+    <div class="goal-bar-wrap" id="goal-bar-wrap">
+      <div class="goal-strip">
+        <div class="goal-top">
+          <span class="goal-label">KICK FOLLOWER GOAL</span>
+          <span class="goal-nums">30 / 50</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="lt-wrap" id="lower-third"></div>
+    <div class="alert-wrap" id="alert-wrap"></div>
+
+    <footer class="ticker-bar" id="ticker-bar">
+      <div class="ticker-tag"><span class="kick-dot"></span><span class="ticker-tag-text">EHB.KR</span></div>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+      <div class="ticker-endcap">KICK.COM/EHBKR</div>
+    </footer>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-motion.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { setText, connect } = window.EHBBroadcast;
+      const { renderTicker, renderLowerThird, renderGoalBar, renderKickChat, createAlertController, createSocialRotator } = window.EHBComponents;
+
+      let showChatHeader = true;
+      let useBuiltInChat = true;
+      window.EHBMotion.initMotionCanvas('motion-canvas', {
+        getHoles: () => {
+          const holes = [{ x: 56, y: 128, w: 1204, h: 676 }];
+          if (!useBuiltInChat) {
+            holes.push({ x: 1308, y: showChatHeader ? 182 : 128, w: 556, h: showChatHeader ? 804 : 858 });
+          }
+          return holes;
+        }
+      });
+
+      const rotator = createSocialRotator(document.getElementById('jc-soc-plat'), document.getElementById('jc-soc-handle'));
+      const alertCtrl = createAlertController(document.getElementById('alert-wrap'));
+
+      connect((state) => {
+        const b = state.brand || {};
+        const jc = state.chatting || {};
+        showChatHeader = jc.showChatHeader !== false;
+        useBuiltInChat = jc.useBuiltInChat !== false;
+
+        setText(document.getElementById('jc-brand'), b.name || 'EHB.KR');
+        setText(document.getElementById('jc-kick'), b.kickDisplay || 'KICK.COM/EHBKR');
+        setText(document.getElementById('jc-topic-kicker'), jc.topicKicker || 'CURRENT TOPIC');
+        setText(document.getElementById('jc-topic-title'), jc.topicTitle || 'JUST CHATTING');
+        setText(document.getElementById('jc-chat-title'), jc.chatTitle || 'KICK LIVE CHAT');
+
+        document.getElementById('jc-chat-header').style.display = showChatHeader ? 'flex' : 'none';
+        const av = document.getElementById('jc-chat-avatar');
+        const nextAv = jc.characterBadge || '/assets/avatar.jpg';
+        if (av.getAttribute('src') !== nextAv) av.setAttribute('src', nextAv);
+
+        const chatFrame = document.getElementById('jc-chat-frame');
+        const chatList = document.getElementById('jc-chat-list');
+        chatFrame.classList.toggle('is-aperture', !useBuiltInChat);
+        chatList.style.display = useBuiltInChat ? 'flex' : 'none';
+        if (useBuiltInChat) renderKickChat(chatList, state);
+
+        rotator.setItems(b, 7);
+        const tkVisible = jc.showTicker !== false && (state.ticker ? state.ticker.visible !== false : true);
+        renderTicker(document.getElementById('ticker-bar'), document.getElementById('ticker-track'), { ...state, ticker: { ...(state.ticker || {}), visible: tkVisible } });
+        renderGoalBar(document.getElementById('goal-bar-wrap'), state);
+        renderLowerThird(document.getElementById('lower-third'), state, { tickerVisible: tkVisible });
+        alertCtrl.update(state);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — Stream Ending</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <style>
+    .end-main {
+      position: relative;
+      z-index: 8;
+      height: calc(1080px - 88px - 44px);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      padding: 0 56px;
+    }
+
+    .end-kicker {
+      display: inline-block;
+      background: var(--purple);
+      padding: 6px 24px 6px 18px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .end-sub {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 27px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--kick-green);
+      margin-top: 14px;
+    }
+
+    .end-next-ribbon {
+      margin-top: 28px;
+      border-left: 6px solid var(--purple-bright);
+      background: rgba(11, 8, 17, 0.9);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+      padding: 16px 34px 16px 24px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      max-width: 780px;
+    }
+
+    .end-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .end-qr-stamp {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .end-qr-box {
+      width: 96px;
+      height: 96px;
+      border: 3px solid var(--white);
+      box-shadow: 5px 5px 0 var(--purple);
+    }
+
+    .end-hero {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .end-char {
+      position: relative;
+      z-index: 6;
+      height: 860px;
+      max-width: 98%;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      margin-bottom: -18px;
+      filter: drop-shadow(14px 12px 0 rgba(9, 6, 14, 0.86));
+    }
+  </style>
+</head>
+<body class="is-opaque">
+  <div class="stage">
+    <canvas id="motion-canvas" class="motion-canvas"></canvas>
+    <div class="hero-blade"></div>
+
+    <header class="ehb-topbar anim-wipe">
+      <div class="brand-ribbon">
+        <img class="brand-avatar" src="/assets/avatar.jpg" alt="EHB.KR">
+        <div>
+          <div class="brand-name" id="end-brand">EHB.KR</div>
+          <div class="brand-sub" id="end-kick">KICK.COM/EHBKR</div>
+        </div>
+      </div>
+      <div class="live-ribbon">
+        <span class="kick-dot"></span>
+        <span>GGS &amp; THANK YOU</span>
+      </div>
+    </header>
+
+    <main class="end-main">
+      <section>
+        <div class="end-kicker anim-wipe d1">THAT'S A WRAP</div>
+        <div class="display-stack anim-slam-l">
+          <span class="display-solid" id="end-line1">STREAM</span>
+          <span class="display-hollow" id="end-line2">ENDING</span>
+        </div>
+        <p class="end-sub anim-wipe d2" id="end-sub">THANKS FOR HANGING OUT ON KICK!</p>
+
+        <div class="end-next-ribbon anim-pop d2" id="end-next">SEE YOU NEXT STREAM • FOLLOW AT KICK.COM/EHBKR</div>
+        <div class="end-socials anim-pop d3" id="end-socials"></div>
+
+        <div class="end-qr-stamp anim-pop d4" id="end-qr-wrap">
+          <div class="end-qr-box" id="end-qr-box"></div>
+          <div>
+            <div style="font-family:var(--font-cond);font-weight:700;font-size:14px;letter-spacing:0.16em;color:var(--kick-green)">FOLLOW ON KICK</div>
+            <div style="font-family:var(--font-display);font-size:24px" id="end-qr-url">KICK.COM/EHBKR</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="end-hero anim-slam-r d1">
+        <img class="end-char float-hero" id="end-char" src="/assets/char-boss.png" alt="EHB.KR">
+      </section>
+    </main>
+
+    <footer class="ticker-bar" id="ticker-bar">
+      <div class="ticker-tag"><span class="kick-dot"></span><span class="ticker-tag-text">EHB.KR</span></div>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+      <div class="ticker-endcap">KICK.COM/EHBKR</div>
+    </footer>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-motion.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { el, setText, clearEl, connect } = window.EHBBroadcast;
+      const { renderTicker, renderQrBox } = window.EHBComponents;
+      window.EHBMotion.initMotionCanvas('motion-canvas');
+
+      connect((state) => {
+        const b = state.brand || {};
+        const end = state.ending || {};
+
+        setText(document.getElementById('end-brand'), b.name || 'EHB.KR');
+        setText(document.getElementById('end-kick'), b.kickDisplay || 'KICK.COM/EHBKR');
+
+        const words = String(end.headline || 'STREAM ENDING').trim().split(/\s+/);
+        setText(document.getElementById('end-line1'), words.slice(0, Math.max(1, words.length - 1)).join(' '));
+        setText(document.getElementById('end-line2'), words.length > 1 ? words[words.length - 1] : 'OUT');
+
+        setText(document.getElementById('end-sub'), end.subline || '');
+        setText(document.getElementById('end-next'), end.nextStream || '');
+        setText(document.getElementById('end-qr-url'), b.kickDisplay || 'KICK.COM/EHBKR');
+
+        const img = document.getElementById('end-char');
+        const nextChar = end.character || '/assets/char-boss.png';
+        if (img.getAttribute('src') !== nextChar) img.setAttribute('src', nextChar);
+
+        document.getElementById('end-qr-wrap').style.display = end.showQr === false ? 'none' : 'inline-flex';
+        renderQrBox(document.getElementById('end-qr-box'), b.kickUrl || 'https://kick.com/ehbkr');
+
+        const list = (b.socials || []).filter((s) => s && s.enabled !== false && s.handle);
+        const socWrap = document.getElementById('end-socials');
+        const sig = JSON.stringify(list);
+        if (socWrap.dataset.sig !== sig) {
+          socWrap.dataset.sig = sig;
+          clearEl(socWrap);
+          list.forEach((s) => {
+            socWrap.appendChild(el('div', { className: 'social-ribbon' }, [
+              el('span', { className: 'social-plat', text: s.platform || 'SOCIAL' }),
+              el('span', { className: 'social-handle', text: s.handle })
+            ]));
+          });
+        }
+
+        renderTicker(document.getElementById('ticker-bar'), document.getElementById('ticker-track'), state);
+      });
+    })();
+  </script>
+</body>
+</html>

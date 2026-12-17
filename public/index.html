@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EHB.KR Studio — Kick Broadcast Control</title>
+  <script>window.__EHB_ADMIN__ = true;</script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/control.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="/assets/avatar.jpg" alt="EHB.KR">
+        <span class="topbar-title">EHB.KR STUDIO</span>
+        <span class="conn-dot is-down" id="conn-badge">SYNCING</span>
+      </div>
+
+      <div class="topbar-pills">
+        <button class="live-pill" id="top-pill-kick" title="Click to Sync Live Kick Channel (Followers & Chat)">
+          <span class="dot"></span>
+          <span id="top-kick-txt">KICK: SYNCING...</span>
+        </button>
+        <button class="live-pill" id="top-pill-timer" title="Play / Pause Countdown">
+          <span class="dot"></span>
+          <span id="top-timer-txt">TIMER 05:00</span>
+        </button>
+        <button class="live-pill" id="top-pill-lt" title="Toggle Pop-Out Lower Third">
+          <span class="dot"></span>
+          <span id="top-lt-txt">LOWER THIRD: OFF</span>
+        </button>
+        <button class="live-pill" id="top-pill-goal" title="Toggle Follower Goal Bar">
+          <span class="dot"></span>
+          <span id="top-goal-txt">GOAL: ON</span>
+        </button>
+        <button class="live-pill is-accent" id="top-test-alert" title="Fire Live Follow Alert Preview">
+          <span>TEST ALERT</span>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn sm" id="check-updates-btn" title="Check GitHub Releases for updates">Updates</button>
+        <button class="btn sm primary" id="open-setup-btn">OBS Setup</button>
+        <a class="btn sm" href="/overlays/stinger.html" target="_blank">Stinger (.webm)</a>
+        <button class="btn sm" id="open-guide-btn">OBS Guide</button>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <aside class="scene-sidebar">
+        <div class="sidebar-card">
+          <div class="card-head">
+            <h2>OBS Scenes</h2>
+          </div>
+          <div class="scene-list" id="scene-list"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-head">
+            <h2>Quick Countdown</h2>
+            <span class="clock-big" id="side-clock">05:00</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn sm primary" id="cd-start">Play</button>
+            <button class="btn sm" id="cd-pause">Pause</button>
+            <button class="btn sm" id="cd-plus60">+1m</button>
+            <button class="btn sm" id="cd-reset">Reset</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn sm" data-preset-min="2">2m</button>
+            <button class="btn sm" data-preset-min="5">5m</button>
+            <button class="btn sm" data-preset-min="10">10m</button>
+            <button class="btn sm" data-preset-min="15">15m</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-head">
+            <h2>Kick &amp; Socials</h2>
+          </div>
+          <div id="socials-mini"></div>
+          <button class="btn sm danger" id="reset-all-btn" style="margin-top:10px;width:100%">Reset Defaults</button>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <section class="panel-card accent-top">
+          <div class="card-head">
+            <div>
+              <h1 class="scene-title" id="sc-title">Starting Soon</h1>
+              <div class="scene-desc" id="sc-desc"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn sm" id="sc-replay-intro">Replay Intro</button>
+              <button class="btn sm" id="sc-cam-sim">Cam Preview: ON</button>
+              <button class="btn sm primary" id="sc-copy-url">Copy OBS Link</button>
+              <a class="btn sm" id="sc-open-tab" href="/overlays/starting-soon.html" target="_blank">Open</a>
+            </div>
+          </div>
+
+          <div class="monitor-box">
+            <div class="monitor-sim" id="sc-sim-bg">
+              <span>TRANSPARENT IN OBS — YOUR GAME / CAMERA SHOWS HERE</span>
+            </div>
+            <iframe id="sc-iframe" src="/overlays/starting-soon.html?preview=1" title="Live Scene Preview"></iframe>
+          </div>
+          <div class="url-code" id="sc-url-txt">http://localhost:3850/overlays/starting-soon.html</div>
+        </section>
+
+        <section id="sc-inline-controls" class="inline-grid"></section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="guide-dialog" class="guide-dialog">
+    <div class="dialog-head">
+      <h2>OBS Setup Guide — EHB.KR</h2>
+      <button class="btn sm" id="close-guide-btn">Close</button>
+    </div>
+    <p class="dialog-note">
+      Add each scene as an <strong>OBS Browser Source</strong> set to <strong>1920 × 1080</strong> (enable <em>Shutdown source when not visible</em>).
+      In <strong>Just Chatting</strong>, put your Camera &amp; Kick Chat layers <strong>below</strong> the overlay Browser Source.
+    </p>
+    <div class="guide-url-list" id="guide-url-list"></div>
+    <div class="dialog-foot">
+      <div><strong>LAN Remote Control:</strong> <span id="lan-urls-txt">http://localhost:3850</span></div>
+    </div>
+  </dialog>
+
+  <dialog id="setup-dialog" class="guide-dialog">
+    <div class="dialog-head">
+      <h2>OBS Studio Auto-Setup — EHB.KR</h2>
+      <button class="btn sm" id="close-setup-btn">Close</button>
+    </div>
+    <p class="dialog-note" id="setup-status-note">
+      Checks whether <strong>EHB_KR_Kick_Studio</strong> is installed in OBS with all 5 scenes and the <strong>EHB.KR Purple Wipe</strong> stinger transition. Existing OBS collections are never modified.
+    </p>
+    <div class="guide-url-list" id="setup-checklist"></div>
+    <div class="dialog-foot" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div id="setup-app-meta" style="color:var(--muted)">Ready</div>
+      <div class="btn-row">
+        <button class="btn sm" id="setup-stinger-btn">Open Stinger</button>
+        <button class="btn sm primary" id="run-obs-setup-btn">Install / Re-Setup OBS Collection</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/control.js"></script>
+</body>
+</html>

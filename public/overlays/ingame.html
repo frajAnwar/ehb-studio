@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — In-Game HUD</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <style>
+    .cam-slot {
+      position: absolute;
+      z-index: 25;
+      transition: opacity 220ms ease;
+    }
+
+    .cam-slot.is-hidden { opacity: 0; pointer-events: none; }
+    .cam-slot.pos-bottom-left  { left: 32px;  bottom: 32px; }
+    .cam-slot.pos-top-left     { left: 32px;  top: 32px; }
+    .cam-slot.pos-bottom-right { right: 32px; bottom: 32px; }
+    .cam-slot.pos-top-right    { right: 32px; top: 32px; }
+
+    /* Frameless kinetic L-bracket HUD (no boxy thick border) */
+    .cam-frame {
+      position: relative;
+      background: transparent;
+    }
+
+    .cam-frame.size-sm.ar-16x9 { width: 320px; height: 180px; }
+    .cam-frame.size-md.ar-16x9 { width: 384px; height: 216px; }
+    .cam-frame.size-lg.ar-16x9 { width: 448px; height: 252px; }
+    .cam-frame.size-sm.ar-4x3  { width: 280px; height: 210px; }
+    .cam-frame.size-md.ar-4x3  { width: 336px; height: 252px; }
+    .cam-frame.size-lg.ar-4x3  { width: 392px; height: 294px; }
+
+    .cam-hairline {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 0 1px rgba(7, 5, 11, 0.6);
+      pointer-events: none;
+    }
+
+    .cam-brk {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-color: var(--purple-bright);
+      border-style: solid;
+      filter: drop-shadow(2px 2px 0 rgba(7, 5, 11, 0.95));
+      pointer-events: none;
+    }
+    .cam-brk.tl { top: -2px; left: -2px; border-width: 5px 0 0 5px; }
+    .cam-brk.tr { top: -2px; right: -2px; border-width: 5px 5px 0 0; border-color: var(--white); }
+    .cam-brk.bl { bottom: -2px; left: -2px; border-width: 0 0 5px 5px; border-color: var(--white); }
+    .cam-brk.br { bottom: -2px; right: -2px; border-width: 0 5px 5px 0; }
+
+    .cam-ribbon {
+      position: absolute;
+      top: -16px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(9, 6, 14, 0.95);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      padding: 3px 18px 3px 6px;
+      border-left: 4px solid var(--purple);
+    }
+
+    .cam-ribbon img {
+      width: 22px;
+      height: 22px;
+      object-fit: cover;
+    }
+
+    .cam-ribbon span {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+
+    .cam-live-chip {
+      position: absolute;
+      bottom: -13px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 6, 14, 0.95);
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      padding: 2px 14px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--kick-green);
+    }
+
+    .ingame-social-wrap {
+      position: absolute;
+      top: 26px;
+      right: 32px;
+      z-index: 30;
+      transition: opacity 220ms ease;
+    }
+    .ingame-social-wrap.is-hidden { opacity: 0; pointer-events: none; }
+    .ingame-social-wrap.shift-down { top: 320px; }
+
+    .ingame-chat-box {
+      position: absolute;
+      right: 32px;
+      bottom: 32px;
+      width: 340px;
+      height: 410px;
+      background: rgba(11, 8, 17, 0.78);
+      border-left: 4px solid var(--purple);
+      display: flex;
+      flex-direction: column;
+      z-index: 22;
+      transition: opacity 220ms ease;
+    }
+
+    .ingame-chat-box.is-hidden { opacity: 0; pointer-events: none; }
+    .ingame-chat-box.shift-left { right: auto; left: 32px; }
+
+    .ingame-chat-head {
+      background: rgba(139, 31, 255, 0.25);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="cam-slot pos-bottom-left" id="ig-cam-slot">
+      <div class="cam-frame size-md ar-16x9" id="ig-cam-frame">
+        <div class="cam-hairline"></div>
+        <div class="cam-brk tl"></div>
+        <div class="cam-brk tr"></div>
+        <div class="cam-brk bl"></div>
+        <div class="cam-brk br"></div>
+        <div class="cam-ribbon">
+          <img src="/assets/avatar.jpg" alt="EHB.KR">
+          <span id="ig-brand">EHB.KR</span>
+        </div>
+        <div class="cam-live-chip" id="ig-live-chip">
+          <span class="kick-dot" style="width:7px;height:7px"></span>
+          <span>KICK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ingame-social-wrap" id="ig-social-wrap">
+      <div class="social-ribbon">
+        <span class="social-plat" id="ig-soc-plat">KICK</span>
+        <span class="social-handle" id="ig-soc-handle">kick.com/ehbkr</span>
+      </div>
+    </div>
+
+    <div class="ingame-chat-box is-hidden" id="ig-chat-box">
+      <div class="ingame-chat-head">
+        <span class="kick-dot" style="width:8px;height:8px"></span>
+        <span>KICK CHAT</span>
+      </div>
+      <div class="kick-chat-stream" id="ig-chat-list"></div>
+    </div>
+
+    <div class="goal-bar-wrap" id="goal-bar-wrap">
+      <div class="goal-strip">
+        <div class="goal-top">
+          <span class="goal-label">KICK FOLLOWER GOAL</span>
+          <span class="goal-nums">30 / 50</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="lt-wrap has-no-ticker" id="lower-third"></div>
+    <div class="alert-wrap" id="alert-wrap"></div>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { setText, connect } = window.EHBBroadcast;
+      const { renderLowerThird, renderGoalBar, renderKickChat, createAlertController, createSocialRotator } = window.EHBComponents;
+
+      const rotator = createSocialRotator(document.getElementById('ig-soc-plat'), document.getElementById('ig-soc-handle'));
+      const alertCtrl = createAlertController(document.getElementById('alert-wrap'));
+
+      connect((state) => {
+        const b = state.brand || {};
+        const ig = state.ingame || {};
+
+        setText(document.getElementById('ig-brand'), b.name || 'EHB.KR');
+
+        const camSlot = document.getElementById('ig-cam-slot');
+        const camFrame = document.getElementById('ig-cam-frame');
+        const pos = ['bottom-left', 'top-left', 'bottom-right', 'top-right'].includes(ig.camPosition) ? ig.camPosition : 'bottom-left';
+        const aspect = ig.camAspect === '4:3' ? 'ar-4x3' : 'ar-16x9';
+        const size = ['sm', 'md', 'lg'].includes(ig.camSize) ? ig.camSize : 'md';
+
+        camSlot.className = `cam-slot pos-${pos}` + (ig.showCamFrame === false ? ' is-hidden' : '');
+        camFrame.className = `cam-frame size-${size} ${aspect}`;
+        document.getElementById('ig-live-chip').style.display = ig.showLiveBadge === false ? 'none' : 'inline-flex';
+
+        const socWrap = document.getElementById('ig-social-wrap');
+        socWrap.classList.toggle('is-hidden', ig.showSocialPill === false);
+        socWrap.classList.toggle('shift-down', pos === 'top-right' && ig.showCamFrame !== false);
+        rotator.setItems(b, ig.socialRotateSec || 7);
+
+        const chatBox = document.getElementById('ig-chat-box');
+        chatBox.classList.toggle('is-hidden', !ig.showChatBox);
+        chatBox.classList.toggle('shift-left', pos === 'bottom-right');
+        const chatList = document.getElementById('ig-chat-list');
+        if (ig.useBuiltInChat === false) {
+          chatBox.style.background = 'transparent';
+          chatList.style.display = 'none';
+        } else {
+          chatBox.style.background = 'rgba(11, 8, 17, 0.78)';
+          chatList.style.display = 'flex';
+          renderKickChat(chatList, state);
+        }
+
+        const gState = { ...state, goal: { ...(state.goal || {}), visible: Boolean(ig.showGoalBar && state.goal && state.goal.visible !== false) } };
+        renderGoalBar(document.getElementById('goal-bar-wrap'), gState);
+        renderLowerThird(document.getElementById('lower-third'), state, { tickerVisible: false });
+        alertCtrl.update(state);
+      });
+    })();
+  </script>
+</body>
+</html>

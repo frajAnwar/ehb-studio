@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+data/state.json
+data/.setup-done
+data/uploads/
+*.log
+.DS_Store
+Thumbs.db

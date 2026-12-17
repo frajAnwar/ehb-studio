@@ -1,0 +1,77 @@
+{
+  "name": "ehb-studio",
+  "productName": "EHB.KR Studio",
+  "version": "1.0.0",
+  "description": "EHB.KR Kick Broadcast Overlays, Real-Time Alerts & OBS Auto-Setup Studio",
+  "main": "electron/main.js",
+  "author": "EHB.KR",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frajAnwar/ehb-studio.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "setup-obs": "node obs-setup.js",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ehbkr.studio",
+    "productName": "EHB.KR Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "server.js",
+      "obs-setup.js",
+      "package.json",
+      "build/icon.ico",
+      "electron/**/*",
+      "public/**/*"
+    ],
+    "asarUnpack": [
+      "build/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "obs-assets",
+        "to": "obs-assets"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "EHB.KR Studio"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "frajAnwar",
+        "repo": "ehb-studio",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

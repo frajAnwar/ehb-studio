@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — Be Right Back</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <style>
+    .brb-main {
+      position: relative;
+      z-index: 8;
+      height: calc(1080px - 88px - 44px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 0 56px;
+    }
+
+    .brb-kicker {
+      display: inline-block;
+      background: var(--purple);
+      padding: 6px 24px 6px 18px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .brb-sub {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .brb-timer-block {
+      margin-top: 30px;
+      border-left: 6px solid var(--kick-green);
+      padding-left: 22px;
+    }
+
+    .brb-timer-lbl {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--kick-green);
+      text-transform: uppercase;
+    }
+
+    .brb-clock {
+      font-family: var(--font-display);
+      font-size: 122px;
+      line-height: 0.92;
+      color: var(--white);
+      text-shadow: 8px 8px 0 var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    .brb-hero {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .brb-char {
+      position: relative;
+      z-index: 6;
+      height: 860px;
+      max-width: 98%;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      margin-bottom: -18px;
+      filter: drop-shadow(14px 12px 0 rgba(9, 6, 14, 0.86));
+    }
+
+    .brb-cam-hole {
+      position: absolute;
+      left: 1054px;
+      top: 268px;
+      width: 800px;
+      height: 450px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: transparent;
+      display: none;
+      z-index: 12;
+    }
+    .brb-cam-hole.is-open { display: block; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="motion-canvas" class="motion-canvas"></canvas>
+    <div class="hero-blade" id="brb-blade"></div>
+
+    <header class="ehb-topbar anim-wipe">
+      <div class="brand-ribbon">
+        <img class="brand-avatar" src="/assets/avatar.jpg" alt="EHB.KR">
+        <div>
+          <div class="brand-name" id="brb-brand">EHB.KR</div>
+          <div class="brand-sub" id="brb-kick">KICK.COM/EHBKR</div>
+        </div>
+      </div>
+      <div class="live-ribbon">
+        <span class="kick-dot"></span>
+        <span>INTERMISSION</span>
+      </div>
+    </header>
+
+    <main class="brb-main">
+      <section>
+        <div class="brb-kicker anim-wipe d1">SHORT BREAK</div>
+        <div class="display-stack anim-slam-l">
+          <span class="display-solid" id="brb-line1">BE RIGHT</span>
+          <span class="display-hollow" id="brb-line2">BACK</span>
+        </div>
+        <p class="brb-sub anim-wipe d2" id="brb-sub">QUICK BREAK — STAY TUNED</p>
+
+        <div class="brb-timer-block anim-pop d2" id="brb-timer-card">
+          <div class="brb-timer-lbl" id="brb-timer-lbl">BACK IN</div>
+          <div class="brb-clock" id="brb-clock">05:00</div>
+        </div>
+
+        <div style="margin-top:26px" class="anim-pop d3">
+          <div class="social-ribbon">
+            <span class="social-plat" id="brb-soc-plat">KICK</span>
+            <span class="social-handle" id="brb-soc-handle">kick.com/ehbkr</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="brb-hero anim-slam-r d1" id="brb-hero">
+        <img class="brb-char float-hero" id="brb-char-img" src="/assets/char-gamer.png" alt="EHB.KR">
+      </section>
+    </main>
+
+    <div class="brb-cam-hole" id="brb-cam-hole">
+      <div class="jc-cam-tag" style="position:absolute;top:-17px;left:16px;background:var(--purple);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:4px 18px 4px 12px;font-family:var(--font-cond);font-weight:700;font-size:14px;letter-spacing:0.16em">LIVE CAM</div>
+    </div>
+
+    <div class="alert-wrap" id="alert-wrap"></div>
+
+    <footer class="ticker-bar" id="ticker-bar">
+      <div class="ticker-tag"><span class="kick-dot"></span><span class="ticker-tag-text">EHB.KR</span></div>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+      <div class="ticker-endcap">KICK.COM/EHBKR</div>
+    </footer>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-motion.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { setText, computeRemainingSeconds, formatMMSS, connect } = window.EHBBroadcast;
+      const { renderTicker, createAlertController, createSocialRotator } = window.EHBComponents;
+
+      let showCamWindow = false;
+      window.EHBMotion.initMotionCanvas('motion-canvas', {
+        getHoles: () => showCamWindow ? [{ x: 1056, y: 270, w: 796, h: 446 }] : []
+      });
+
+      const rotator = createSocialRotator(document.getElementById('brb-soc-plat'), document.getElementById('brb-soc-handle'));
+      const alertCtrl = createAlertController(document.getElementById('alert-wrap'));
+      let latestState = null;
+
+      setInterval(() => {
+        if (!latestState) return;
+        setText(document.getElementById('brb-clock'), formatMMSS(computeRemainingSeconds(latestState.countdown)));
+      }, 250);
+
+      connect((state) => {
+        latestState = state;
+        const b = state.brand || {};
+        const brb = state.brb || {};
+        showCamWindow = Boolean(brb.showCamWindow);
+
+        setText(document.getElementById('brb-brand'), b.name || 'EHB.KR');
+        setText(document.getElementById('brb-kick'), b.kickDisplay || 'KICK.COM/EHBKR');
+
+        const words = String(brb.headline || 'BE RIGHT BACK').trim().split(/\s+/);
+        setText(document.getElementById('brb-line1'), words.slice(0, Math.max(1, words.length - 1)).join(' '));
+        setText(document.getElementById('brb-line2'), words.length > 1 ? words[words.length - 1] : 'BRB');
+
+        setText(document.getElementById('brb-sub'), brb.subline || '');
+        setText(document.getElementById('brb-timer-lbl'), brb.timerLabel || 'BACK IN');
+        setText(document.getElementById('brb-clock'), formatMMSS(computeRemainingSeconds(state.countdown)));
+        document.getElementById('brb-timer-card').style.display = brb.showTimer === false ? 'none' : 'block';
+
+        document.getElementById('brb-hero').style.display = showCamWindow ? 'none' : 'flex';
+        document.getElementById('brb-blade').style.display = showCamWindow ? 'none' : 'block';
+        document.getElementById('brb-cam-hole').classList.toggle('is-open', showCamWindow);
+
+        const img = document.getElementById('brb-char-img');
+        const nextChar = brb.character || '/assets/char-gamer.png';
+        if (img.getAttribute('src') !== nextChar) img.setAttribute('src', nextChar);
+
+        rotator.setItems(b, 6);
+        renderTicker(document.getElementById('ticker-bar'), document.getElementById('ticker-track'), state);
+        alertCtrl.update(state);
+      });
+    })();
+  </script>
+</body>
+</html>

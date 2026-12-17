@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EHB.KR — Starting Soon</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <style>
+    .ss-content {
+      position: relative;
+      z-index: 8;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      height: calc(1080px - 88px - 44px);
+      padding: 0 56px;
+      align-items: center;
+    }
+
+    .ss-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 40px;
+    }
+
+    .ss-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--purple);
+      padding: 6px 24px 6px 18px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .ss-sub {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .ss-clock-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 44px;
+      margin-top: 28px;
+    }
+
+    .ss-timer-block {
+      border-left: 6px solid var(--kick-green);
+      padding-left: 22px;
+    }
+
+    .ss-timer-lbl {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--kick-green);
+      text-transform: uppercase;
+    }
+
+    .ss-clock {
+      font-family: var(--font-display);
+      font-size: 122px;
+      line-height: 0.92;
+      color: var(--white);
+      text-shadow: 8px 8px 0 var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    .ss-np-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 10px;
+    }
+
+    .ss-np-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--purple-bright);
+      text-transform: uppercase;
+    }
+
+    .ss-np-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .ss-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+      width: 100%;
+    }
+
+    .ss-agenda {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ss-agenda-title {
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: var(--purple-bright);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .ss-agenda-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .ss-idx {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--kick-green);
+    }
+
+    .ss-qr-stamp {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .ss-qr-box {
+      width: 96px;
+      height: 96px;
+      border: 3px solid var(--white);
+      box-shadow: 5px 5px 0 var(--purple);
+    }
+
+    .ss-hero {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .ss-char {
+      position: relative;
+      z-index: 6;
+      height: 880px;
+      max-width: 98%;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      margin-bottom: -18px;
+      filter: drop-shadow(14px 12px 0 rgba(9, 6, 14, 0.86));
+    }
+  </style>
+</head>
+<body class="is-opaque">
+  <div class="stage">
+    <canvas id="motion-canvas" class="motion-canvas"></canvas>
+    <div class="hero-blade"></div>
+
+    <header class="ehb-topbar anim-wipe">
+      <div class="brand-ribbon">
+        <img class="brand-avatar" src="/assets/avatar.jpg" alt="EHB.KR">
+        <div>
+          <div class="brand-name" id="ss-brand-name">EHB.KR</div>
+          <div class="brand-sub" id="ss-brand-sub">KICK.COM/EHBKR</div>
+        </div>
+      </div>
+      <div class="live-ribbon">
+        <span class="kick-dot"></span>
+        <span id="ss-tagline">LIVE ON KICK</span>
+      </div>
+    </header>
+
+    <main class="ss-content">
+      <section class="ss-left">
+        <div class="ss-kicker anim-wipe d1">PRE-SHOW BROADCAST</div>
+
+        <div class="display-stack anim-slam-l" id="ss-headline-wrap">
+          <span class="display-solid" id="ss-line1">STARTING</span>
+          <span class="display-hollow" id="ss-line2">SOON</span>
+        </div>
+
+        <p class="ss-sub anim-wipe d2" id="ss-sub">GET READY — STREAM IS WARMING UP</p>
+
+        <div class="ss-clock-row anim-pop d2">
+          <div class="ss-timer-block">
+            <div class="ss-timer-lbl" id="ss-timer-label">GOING LIVE IN</div>
+            <div class="ss-clock" id="ss-clock">05:00</div>
+          </div>
+
+          <div class="ss-np-block">
+            <div class="ss-np-head">
+              <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+              <span>AUDIO</span>
+            </div>
+            <div class="ss-np-val" id="ss-np">CHILL BEATS // KICK STREAM</div>
+            <div class="social-ribbon" style="align-self:flex-start;margin-top:4px">
+              <span class="social-plat" id="ss-soc-plat">KICK</span>
+              <span class="social-handle" id="ss-soc-handle">kick.com/ehbkr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ss-footer-row anim-pop d3">
+          <div class="ss-agenda" id="ss-agenda-card">
+            <div class="ss-agenda-title">TONIGHT'S PLAN ///</div>
+            <div id="ss-agenda-list"></div>
+          </div>
+
+          <div class="ss-qr-stamp" id="ss-qr-card">
+            <div class="ss-qr-box" id="ss-qr-box"></div>
+            <div>
+              <div style="font-family:var(--font-cond);font-weight:700;font-size:13px;letter-spacing:0.16em;color:var(--kick-green)">SCAN TO JOIN</div>
+              <div style="font-family:var(--font-display);font-size:20px" id="ss-qr-url">KICK.COM/EHBKR</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ss-hero anim-slam-r d1">
+        <img class="ss-char float-hero" id="ss-char-img" src="/assets/char-chill.png" alt="EHB.KR">
+      </section>
+    </main>
+
+    <footer class="ticker-bar" id="ticker-bar">
+      <div class="ticker-tag"><span class="kick-dot"></span><span class="ticker-tag-text">EHB.KR</span></div>
+      <div class="ticker-viewport"><div class="ticker-track" id="ticker-track"></div></div>
+      <div class="ticker-endcap">KICK.COM/EHBKR</div>
+    </footer>
+  </div>
+
+  <script src="/js/ehb-sync.js"></script>
+  <script src="/js/ehb-motion.js"></script>
+  <script src="/js/ehb-components.js"></script>
+  <script>
+    (function () {
+      const { el, setText, clearEl, computeRemainingSeconds, formatMMSS, connect } = window.EHBBroadcast;
+      const { renderTicker, createSocialRotator, renderQrBox } = window.EHBComponents;
+      window.EHBMotion.initMotionCanvas('motion-canvas');
+
+      const rotator = createSocialRotator(document.getElementById('ss-soc-plat'), document.getElementById('ss-soc-handle'));
+      let latestState = null;
+
+      setInterval(() => {
+        if (!latestState) return;
+        setText(document.getElementById('ss-clock'), formatMMSS(computeRemainingSeconds(latestState.countdown)));
+      }, 250);
+
+      connect((state) => {
+        latestState = state;
+        const b = state.brand || {};
+        const s = state.starting || {};
+
+        setText(document.getElementById('ss-brand-name'), b.name || 'EHB.KR');
+        setText(document.getElementById('ss-brand-sub'), b.kickDisplay || 'KICK.COM/EHBKR');
+        setText(document.getElementById('ss-tagline'), b.tagline || 'LIVE ON KICK');
+
+        const words = String(s.headline || 'STARTING SOON').trim().split(/\s+/);
+        setText(document.getElementById('ss-line1'), words.slice(0, Math.max(1, words.length - 1)).join(' '));
+        setText(document.getElementById('ss-line2'), words.length > 1 ? words[words.length - 1] : 'LIVE');
+
+        setText(document.getElementById('ss-sub'), s.subline || '');
+        setText(document.getElementById('ss-timer-label'), s.timerLabel || 'GOING LIVE IN');
+        setText(document.getElementById('ss-np'), s.nowPlaying || 'CHILL BEATS');
+        setText(document.getElementById('ss-qr-url'), b.kickDisplay || 'KICK.COM/EHBKR');
+        setText(document.getElementById('ss-clock'), formatMMSS(computeRemainingSeconds(state.countdown)));
+
+        const charImg = document.getElementById('ss-char-img');
+        const nextChar = s.character || '/assets/char-chill.png';
+        if (charImg.getAttribute('src') !== nextChar) charImg.setAttribute('src', nextChar);
+
+        const agCard = document.getElementById('ss-agenda-card');
+        const agList = document.getElementById('ss-agenda-list');
+        agCard.style.display = s.showAgenda === false ? 'none' : 'flex';
+        const items = Array.isArray(s.agenda) ? s.agenda.filter(Boolean) : [];
+        const sig = JSON.stringify(items);
+        if (agList.dataset.sig !== sig) {
+          agList.dataset.sig = sig;
+          clearEl(agList);
+          items.slice(0, 4).forEach((txt, idx) => {
+            agList.appendChild(el('div', { className: 'ss-agenda-line' }, [
+              el('span', { className: 'ss-idx', text: `0${idx + 1} //` }),
+              el('span', { text: txt })
+            ]));
+          });
+        }
+
+        document.getElementById('ss-qr-card').style.display = s.showQr === false ? 'none' : 'flex';
+        renderQrBox(document.getElementById('ss-qr-box'), b.kickUrl || 'https://kick.com/ehbkr');
+
+        rotator.setItems(b, 6);
+        renderTicker(document.getElementById('ticker-bar'), document.getElementById('ticker-track'), state);
+      });
+    })();
+  </script>
+</body>
+</html>
