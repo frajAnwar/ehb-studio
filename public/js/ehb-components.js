@@ -9,7 +9,7 @@
     barEl.classList.toggle('is-hidden', tk.visible === false);
 
     const tagNode = barEl.querySelector('.ticker-tag-text');
-    if (tagNode) setText(tagNode, tk.tag || (state.brand && state.brand.name) || 'EHB.KR');
+    if (tagNode) setText(tagNode, tk.tag || (state.brand && state.brand.name) || 'EHBKR');
 
     const endcap = barEl.querySelector('.ticker-endcap');
     if (endcap) setText(endcap, (state.brand && state.brand.kickDisplay) || 'KICK.COM/EHBKR');
@@ -55,11 +55,11 @@
     clearEl(container);
     const children = [el('div', { className: 'lt-ribbon-bg' })];
     if (lt.photo) {
-      children.push(el('img', { className: 'lt-cutout', src: lt.photo, alt: lt.headline || 'EHB.KR' }));
+      children.push(el('img', { className: 'lt-cutout', src: lt.photo, alt: lt.headline || 'EHBKR' }));
     }
     children.push(el('div', { className: 'lt-text-col' }, [
       el('div', { className: 'lt-kicker', text: lt.kicker || 'LIVE ON KICK' }),
-      el('div', { className: 'lt-headline', text: lt.headline || 'EHB.KR' }),
+      el('div', { className: 'lt-headline', text: lt.headline || 'EHBKR' }),
       lt.subline ? el('div', { className: 'lt-subline', text: lt.subline }) : null
     ]));
     container.appendChild(el('div', { className: 'lt-ribbon' }, children));

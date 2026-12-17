@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title EHB.KR Kick Studio Launcher
+title EHBKR Kick Studio Launcher
 cd /d "%~dp0"
 
 set "SETUP_MARKER=%~dp0data\.setup-done"
@@ -8,7 +8,7 @@ set "OBS_JSON=%APPDATA%\obs-studio\basic\scenes\EHB_KR_Kick_Studio.json"
 
 echo.
 echo ====================================================
-echo   EHB.KR — KICK BROADCAST STUDIO
+echo   EHBKR — KICK BROADCAST STUDIO
 echo ====================================================
 echo.
 
@@ -27,8 +27,8 @@ if errorlevel 2 goto :RUN_SETUP
 goto :START_SERVER
 
 :ASK_FIRST_SETUP
-echo [!] EHB.KR OBS Scene Collection is not set up yet.
-choice /C YN /M "Run OBS Auto-Setup now (adds EHB.KR Kick Studio collection to OBS)?"
+echo [!] EHBKR OBS Scene Collection is not set up yet.
+choice /C YN /M "Run OBS Auto-Setup now (adds EHBKR Kick Studio collection to OBS)?"
 if errorlevel 2 goto :START_SERVER
 
 :RUN_SETUP
@@ -40,13 +40,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $null = Invoke-Res
 if %errorlevel%==0 (
   echo [OK] Server already running on http://localhost:3850
 ) else (
-  echo [..] Starting EHB.KR Broadcast Server on port 3850...
-  start "EHB.KR Broadcast Server" /MIN cmd /c "cd /d ""%~dp0"" && node server.js"
+  echo [..] Starting EHBKR Broadcast Server on port 3850...
+  start "EHBKR Broadcast Server" /MIN cmd /c "cd /d ""%~dp0"" && node server.js"
   powershell -NoProfile -ExecutionPolicy Bypass -Command "for($i=0;$i -lt 25;$i++){try{$null=Invoke-RestMethod 'http://localhost:3850/api/info' -TimeoutSec 1; exit 0}catch{Start-Sleep -Milliseconds 300}}; exit 1"
 )
 
 start "" "http://localhost:3850"
-echo [OK] Opened EHB.KR Studio in your browser!
+echo [OK] Opened EHBKR Studio in your browser!
 goto :EOF
 
 :OPEN_STINGER
@@ -57,7 +57,7 @@ goto :EOF
 :START_SERVER_ONLY
 powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $null = Invoke-RestMethod 'http://localhost:3850/api/info' -TimeoutSec 2; exit 0 } catch { exit 1 }"
 if not %errorlevel%==0 (
-  start "EHB.KR Broadcast Server" /MIN cmd /c "cd /d ""%~dp0"" && node server.js"
+  start "EHBKR Broadcast Server" /MIN cmd /c "cd /d ""%~dp0"" && node server.js"
   powershell -NoProfile -ExecutionPolicy Bypass -Command "for($i=0;$i -lt 25;$i++){try{$null=Invoke-RestMethod 'http://localhost:3850/api/info' -TimeoutSec 1; exit 0}catch{Start-Sleep -Milliseconds 300}}; exit 1"
 )
 goto :EOF

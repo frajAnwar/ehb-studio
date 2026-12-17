@@ -1,10 +1,10 @@
 {
   "name": "ehb-studio",
-  "productName": "EHB.KR Studio",
-  "version": "1.0.0",
-  "description": "EHB.KR Kick Broadcast Overlays, Real-Time Alerts & OBS Auto-Setup Studio",
+  "productName": "EHBKR Studio",
+  "version": "1.0.1",
+  "description": "EHBKR Kick Broadcast Overlays, Real-Time Alerts & OBS Auto-Setup Studio",
   "main": "electron/main.js",
-  "author": "EHB.KR",
+  "author": "EHBKR",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -25,7 +25,7 @@
   },
   "build": {
     "appId": "com.ehbkr.studio",
-    "productName": "EHB.KR Studio",
+    "productName": "EHBKR Studio",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -63,7 +63,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "EHB.KR Studio"
+      "shortcutName": "EHBKR Studio"
     },
     "publish": [
       {

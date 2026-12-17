@@ -118,7 +118,7 @@ function createMainWindow() {
     icon: ICON_PATH,
     show: false,
     autoHideMenuBar: true,
-    title: `EHB.KR Studio v${app.getVersion()}`,
+    title: `EHBKR Studio v${app.getVersion()}`,
     webPreferences: {
       preload: PRELOAD_PATH,
       contextIsolation: true,
@@ -150,7 +150,7 @@ function createTray() {
   if (tray) return;
   try {
     tray = new Tray(ICON_PATH);
-    tray.setToolTip(`EHB.KR Studio v${app.getVersion()}`);
+    tray.setToolTip(`EHBKR Studio v${app.getVersion()}`);
     const menu = Menu.buildFromTemplate([
       { label: 'Open Control Panel', click: () => createMainWindow() },
       { label: 'Open in Browser', click: () => shell.openExternal(`http://localhost:${SERVER_PORT}/`) },
@@ -173,7 +173,7 @@ function createTray() {
       },
       { type: 'separator' },
       {
-        label: 'Quit EHB.KR Studio',
+        label: 'Quit EHBKR Studio',
         click: () => {
           isQuitting = true;
           app.quit();
@@ -228,7 +228,7 @@ function fetchLatestGitHubTag(timeoutMs = 3000) {
       `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
       {
         headers: {
-          'User-Agent': `EHB.KR-Studio/${app.getVersion()}`,
+          'User-Agent': `EHBKR-Studio/${app.getVersion()}`,
           Accept: 'application/vnd.github+json'
         },
         timeout: timeoutMs
@@ -299,7 +299,7 @@ function configureAutoUpdater() {
   autoUpdater.on('update-downloaded', (info) => {
     const ver = (info && info.version) || 'latest';
     emitUpdateState({ phase: 'downloaded', latestVersion: ver, progress: 100, message: `v${ver} ready — restarting...` });
-    sendSplash(`INSTALLING UPDATE v${ver}...`, 'Restarting EHB.KR Studio', 100);
+    sendSplash(`INSTALLING UPDATE v${ver}...`, 'Restarting EHBKR Studio', 100);
     if (splashWin && !splashWin.isDestroyed()) {
       setTimeout(() => {
         autoUpdater.quitAndInstall(false, true);

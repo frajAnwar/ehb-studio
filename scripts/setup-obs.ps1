@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-  Creates or re-installs the "EHB.KR Kick Studio" OBS Scene Collection
-  with all 1920x1080 Browser Sources and the EHB.KR Purple Wipe Stinger Transition.
+  Creates or re-installs the "EHBKR Kick Studio" OBS Scene Collection
+  with all 1920x1080 Browser Sources and the EHBKR Purple Wipe Stinger Transition.
 #>
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +18,7 @@ $CanvasUuid = '6c69626f-6273-4c00-9d88-c5136d61696e'
 
 Write-Host ''
 Write-Host '====================================================' -ForegroundColor Magenta
-Write-Host '  EHB.KR — OBS STUDIO AUTO-SETUP' -ForegroundColor White
+Write-Host '  EHBKR — OBS STUDIO AUTO-SETUP' -ForegroundColor White
 Write-Host '====================================================' -ForegroundColor Magenta
 
 $obsRunning = Get-Process -Name 'obs64' -ErrorAction SilentlyContinue
@@ -163,7 +163,7 @@ $hasStinger = Test-Path -LiteralPath $StingerFile
 $transitions = @()
 if ($hasStinger) {
   $transitions += [ordered]@{
-    name = 'EHB.KR Purple Wipe'
+    name = 'EHBKR Purple Wipe'
     id = 'obs_stinger_transition'
     settings = [ordered]@{
       path = $stingerForwardPath
@@ -177,7 +177,7 @@ if ($hasStinger) {
 }
 
 $collection = [ordered]@{
-  name = 'EHB.KR Kick Studio'
+  name = 'EHBKR Kick Studio'
   DesktopAudioDevice1 = [ordered]@{
     prev_ver = 553648131
     name = 'Desktop Audio'
@@ -243,7 +243,7 @@ $collection = [ordered]@{
   current_scene = 'EHB - Starting Soon'
   current_program_scene = 'EHB - Starting Soon'
   canvases = @()
-  current_transition = if ($hasStinger) { 'EHB.KR Purple Wipe' } else { 'Fade' }
+  current_transition = if ($hasStinger) { 'EHBKR Purple Wipe' } else { 'Fade' }
   transition_duration = 350
   transitions = $transitions
   quick_transitions = @(
@@ -277,6 +277,6 @@ if ($hasStinger) {
   Write-Host "[NOTE] Stinger file not found yet at $StingerFile — open http://localhost:3850/overlays/stinger.html -> 'Save Stinger for OBS Auto-Setup', then re-run setup!" -ForegroundColor Yellow
 }
 Write-Host ''
-Write-Host 'Next in OBS Studio: Top menu -> Scene Collection -> EHB.KR Kick Studio' -ForegroundColor Cyan
+Write-Host 'Next in OBS Studio: Top menu -> Scene Collection -> EHBKR Kick Studio' -ForegroundColor Cyan
 Write-Host 'Then just add your Game Capture / Webcam sources into "EHB - In-Game" & "EHB - Just Chatting" BELOW the overlay layer!' -ForegroundColor Cyan
 Write-Host ''

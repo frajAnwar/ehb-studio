@@ -154,7 +154,7 @@ function installObsCollection(options = {}) {
   const transitions = [];
   if (hasStinger) {
     transitions.push({
-      name: 'EHB.KR Purple Wipe',
+      name: 'EHBKR Purple Wipe',
       id: 'obs_stinger_transition',
       settings: {
         path: stingerForward,
@@ -168,7 +168,7 @@ function installObsCollection(options = {}) {
   }
 
   const collection = {
-    name: 'EHB.KR Kick Studio',
+    name: 'EHBKR Kick Studio',
     DesktopAudioDevice1: {
       prev_ver: 553648131,
       name: 'Desktop Audio',
@@ -234,7 +234,7 @@ function installObsCollection(options = {}) {
     current_scene: 'EHB - Starting Soon',
     current_program_scene: 'EHB - Starting Soon',
     canvases: [],
-    current_transition: hasStinger ? 'EHB.KR Purple Wipe' : 'Fade',
+    current_transition: hasStinger ? 'EHBKR Purple Wipe' : 'Fade',
     transition_duration: 350,
     transitions,
     quick_transitions: [

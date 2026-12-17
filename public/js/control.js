@@ -274,7 +274,7 @@
   function buildAlertCard(prefix) {
     const a = state.alert || {};
     const nameIn = el('input', { type: 'text', id: `${prefix}-al-name`, value: 'KICK_VIEWER' });
-    const msgIn = el('input', { type: 'text', id: `${prefix}-al-msg`, value: 'WELCOME TO EHB.KR STREAM!' });
+    const msgIn = el('input', { type: 'text', id: `${prefix}-al-msg`, value: 'WELCOME TO EHBKR STREAM!' });
     const fireBtn = (type, title) => el('button', {
       className: 'btn sm primary',
       text: `${type} Alert`,
@@ -516,7 +516,7 @@
     patchState({ goal: { visible: !(state && state.goal && state.goal.visible) } });
   });
   document.getElementById('top-test-alert').addEventListener('click', () => {
-    postJson('/api/alert', { type: 'FOLLOW', title: 'NEW FOLLOWER', name: 'KICK_FAN', message: 'THANK YOU FOR FOLLOWING EHB.KR!', character: '/assets/char-boss.png' }, 'Test Alert Sent');
+    postJson('/api/alert', { type: 'FOLLOW', title: 'NEW FOLLOWER', name: 'KICK_FAN', message: 'THANK YOU FOR FOLLOWING EHBKR!', character: '/assets/char-boss.png' }, 'Test Alert Sent');
   });
 
   document.getElementById('sc-replay-intro').addEventListener('click', () => {

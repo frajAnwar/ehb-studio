@@ -22,7 +22,7 @@ const OVERLAY_ROUTES = [
 ];
 
 const BUILTIN_ASSETS = [
-  { id: 'ehb-avatar', name: 'EHB.KR Logo Avatar', url: '/assets/avatar.jpg', category: 'brand', builtin: true },
+  { id: 'ehb-avatar', name: 'EHBKR Logo Avatar', url: '/assets/avatar.jpg', category: 'brand', builtin: true },
   { id: 'char-chill', name: 'Cutout — Bomber Chill', url: '/assets/char-chill.png', category: 'character', builtin: true },
   { id: 'char-gamer', name: 'Cutout — Headset Gamer', url: '/assets/char-gamer.png', category: 'character', builtin: true },
   { id: 'char-boss', name: 'Cutout — Sunglasses Boss', url: '/assets/char-boss.png', category: 'character', builtin: true }
@@ -31,7 +31,7 @@ const BUILTIN_ASSETS = [
 const DEFAULT_STATE = {
   introNonce: 0,
   brand: {
-    name: 'EHB.KR',
+    name: 'EHBKR',
     kickSlug: 'ehbkr',
     kickUrl: 'https://kick.com/ehbkr',
     kickDisplay: 'KICK.COM/EHBKR',
@@ -123,7 +123,7 @@ const DEFAULT_STATE = {
     visible: false,
     position: 'left',
     kicker: 'LIVE ON KICK',
-    headline: 'EHB.KR',
+    headline: 'EHBKR',
     subline: 'KICK.COM/EHBKR',
     photo: '/assets/char-chill.png'
   },
@@ -138,7 +138,7 @@ const DEFAULT_STATE = {
   },
   ticker: {
     visible: true,
-    tag: 'EHB.KR',
+    tag: 'EHBKR',
     speedSeconds: 34,
     items: [
       'LIVE AT KICK.COM/EHBKR',
@@ -758,7 +758,7 @@ function createBroadcastServer(options = {}) {
       server.listen(PORT, '0.0.0.0', () => {
         console.log('');
         console.log('====================================================');
-        console.log('  EHB.KR — KICK STREAM BROADCAST SUITE');
+        console.log('  EHBKR — KICK STREAM BROADCAST SUITE');
         console.log('====================================================');
         console.log(`  Control Panel : http://localhost:${PORT}`);
         for (const ip of getLocalIps()) console.log(`  LAN Remote    : http://${ip}:${PORT}`);

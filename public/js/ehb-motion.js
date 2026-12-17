@@ -38,7 +38,7 @@
       ctx.strokeStyle = 'rgba(168, 75, 255, 0.06)';
       ctx.lineWidth = 2;
       const scrollX = reducedMotion ? 0 : (t * 0.035) % 1120;
-      const word = 'EHB.KR /// KICK LIVE /// ';
+      const word = 'EHBKR /// KICK LIVE /// ';
       ctx.fillText(word + word, -scrollX, 270);
       ctx.strokeText(word + word, -1120 + scrollX, 620);
       ctx.fillText(word + word, -scrollX * 0.8, 960);
